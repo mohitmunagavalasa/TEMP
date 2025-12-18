@@ -1,0 +1,27 @@
+export type Ticket = {
+  tktno: number;
+  EmployeeId: string;
+  Department: string;
+  Category: string;
+  SubCategory: string;
+  Description: string;
+  Priority: string;
+  Status: string;
+  ApprovalStatus: string;
+  ApprovedBy: string;
+  AssignedTo: string;
+  Comments: string;
+  CreatedOn: string;
+  LastUpdatedOn: string;
+  location: string;
+  project: string;
+  DelayReason: string;
+  ApprovedOn: string;
+  EmployeeName: string;
+  ApprovedByEmpName: string;
+  AssignedToEmpName: string;
+  assetID: string;
+  EmpMail: string;
+  ApprovedByEmpMail: string;
+  AssignedToEmpMail: string;
+};

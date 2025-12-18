@@ -1,0 +1,781 @@
+{
+  "formElements": {
+    "create-asset-category": {
+      "form": [
+        {
+          "type": "typeahead",
+          "label": "Category",
+          "name": "category",
+          "value": "",
+          "static_options": true,
+          "isEditable": true,
+          "options_url": "/api/assets/category",
+          "dependents": {
+            "dependent_fields": [
+              {
+                "name": "manufacturer",
+                "options_url": "/api/assets/manufacturer",
+                "extra_data_dependency": []
+              },
+              { "name": "processor", "static": true },
+              { "name": "os", "static": true },
+              { "name": "ram", "static": true },
+              { "name": "rom", "static": true }
+            ]
+          },
+          "add_new_option": true,
+          "placeholder": "search or add new type",
+          "validations": [{ "type": "required", "message": "required" }]
+        },
+        {
+          "type": "typeahead",
+          "label": "Manufacturer",
+          "name": "manufacturer",
+          "value": "",
+          "isEditable": true,
+          "dependents": {
+            "dependency_fields": [
+              {
+                "name": "category"
+              }
+            ],
+            "dependent_fields": [
+              {
+                "name": "tagname",
+                "options_url": "/api/assets/tagname",
+                "extra_data_dependency": ["category"]
+              },
+              {
+                "name": "model",
+                "options_url": "/api/assets/model",
+                "extra_data_dependency": ["category"]
+              }
+            ]
+          },
+          "add_new_option": true,
+          "validations": [{ "type": "required", "message": "required" }]
+        },
+        {
+          "type": "text",
+          "label": "Tag",
+          "name": "tagname",
+          "value": "",
+          "isEditable": true,
+          "dependents": {
+            "dependency_fields": [
+              {
+                "name": "manufacturer"
+              }
+            ]
+          },
+          "add_new_option": true,
+          "validations": [{ "type": "required", "message": "required" }]
+        },
+        {
+          "type": "typeahead",
+          "label": "Model",
+          "name": "model",
+          "value": "",
+          "isEditable": true,
+          "dependents": {
+            "dependency_fields": [
+              {
+                "name": "manufacturer"
+              }
+            ]
+          },
+          "add_new_option": true,
+          "validations": [{ "type": "required", "message": "required" }]
+        },
+
+        {
+          "type": "typeahead",
+          "label": "Processor",
+          "name": "processor",
+          "value": "",
+          "static_options": true,
+          "isEditable": true,
+          "options_url": "/api/assets/processor",
+          "dependents": {
+            "dependency_fields": [
+              {
+                "name": "category",
+                "values": ["Laptop", "Desktop", "Mobile"]
+              }
+            ]
+          },
+          "add_new_option": true,
+          "validations": [{ "type": "required", "message": "required" }]
+        },
+        {
+          "type": "typeahead",
+          "label": "Operating System",
+          "name": "os",
+          "value": "",
+          "static_options": true,
+          "isEditable": true,
+          "options_url": "/api/assets/os",
+          "dependents": {
+            "dependency_fields": [
+              {
+                "name": "category",
+                "values": ["Laptop", "Desktop", "Mobile"]
+              }
+            ]
+          },
+          "add_new_option": true
+        },
+        {
+          "type": "typeahead",
+          "label": "RAM",
+          "name": "ram",
+          "value": "",
+          "static_options": true,
+          "isEditable": true,
+          "options_url": "/api/assets/ram",
+          "dependents": {
+            "dependency_fields": [
+              {
+                "name": "category",
+                "values": ["Laptop", "Desktop", "Mobile"]
+              }
+            ]
+          },
+          "add_new_option": true
+        },
+        {
+          "type": "typeahead",
+          "label": "HDD/SSD",
+          "name": "rom",
+          "value": "",
+          "static_options": true,
+          "isEditable": true,
+          "options_url": "/api/assets/rom",
+          "dependents": {
+            "dependency_fields": [
+              {
+                "name": "category",
+                "values": ["Laptop", "Desktop", "Mobile"]
+              }
+            ]
+          },
+          "add_new_option": true
+        },
+        {
+          "type": "button",
+          "as": "submit",
+          "label": "Save"
+        },
+        {
+          "type": "button",
+          "as": "cancel",
+          "label": "Cancel"
+        }
+      ],
+      "isMultistep": false,
+      "onSubmit_URL": "/api/assets/create-asset-category",
+      "onUpdate_URL": "/api/assets/edit-asset-category"
+    },
+    "create-asset": {
+      "form": {
+        "category": [
+          {
+            "type": "select",
+            "label": "Category",
+            "name": "category",
+            "value": "",
+            "static_options": true,
+            "isEditable": false,
+            "options_url": "/api/assets/category",
+            "dependents": {
+              "dependent_fields": [
+                {
+                  "name": "manufacturer",
+                  "options_url": "/api/assets/manufacturer",
+                  "extra_data_dependency": []
+                },
+                { "name": "processor", "static": true },
+                { "name": "os", "static": true },
+                { "name": "ram", "static": true },
+                { "name": "rom", "static": true }
+              ]
+            },
+            "validations": [{ "type": "required", "message": "required" }]
+          },
+          {
+            "type": "select",
+            "label": "Manufacturer",
+            "name": "manufacturer",
+            "value": "",
+            "isEditable": false,
+            "dependents": {
+              "dependency_fields": [
+                {
+                  "name": "category"
+                }
+              ],
+              "dependent_fields": [
+                {
+                  "name": "tagname",
+                  "options_url": "/api/assets/tagname",
+                  "extra_data_dependency": ["category"]
+                },
+                {
+                  "name": "model",
+                  "options_url": "/api/assets/model",
+                  "extra_data_dependency": ["category"]
+                }
+              ]
+            },
+            "validations": [{ "type": "required", "message": "required" }]
+          },
+          {
+            "type": "text",
+            "label": "Tag",
+            "name": "tagname",
+            "value": "",
+            "isEditable": false,
+            "dependents": {
+              "dependency_fields": [
+                {
+                  "name": "manufacturer"
+                }
+              ]
+            },
+
+            "validations": [{ "type": "required", "message": "required" }]
+          },
+          {
+            "type": "select",
+            "label": "Model",
+            "name": "model",
+            "value": "",
+            "isEditable": false,
+            "dependents": {
+              "dependency_fields": [
+                {
+                  "name": "manufacturer"
+                }
+              ]
+            },
+            "validations": [{ "type": "required", "message": "required" }]
+          },
+          {
+            "type": "select",
+            "label": "Processor",
+            "name": "processor",
+            "value": "",
+            "isEditable": false,
+            "static_options": true,
+            "options_url": "/api/assets/processor",
+            "dependents": {
+              "dependency_fields": [
+                {
+                  "name": "category",
+                  "values": ["Laptop", "Desktop", "Mobile"]
+                }
+              ]
+            },
+            "validations": [{ "type": "required", "message": "required" }]
+          },
+          {
+            "type": "select",
+            "label": "Operating System",
+            "name": "os",
+            "value": "",
+            "static_options": true,
+            "options_url": "/api/assets/os",
+            "dependents": {
+              "dependency_fields": [
+                {
+                  "name": "category",
+                  "values": ["Laptop", "Desktop", "Mobile"]
+                }
+              ]
+            }
+          },
+          {
+            "type": "select",
+            "label": "RAM",
+            "name": "ram",
+            "value": "",
+            "static_options": true,
+            "options_url": "/api/assets/ram",
+            "dependents": {
+              "dependency_fields": [
+                {
+                  "name": "category",
+                  "values": ["Laptop", "Desktop", "Mobile"]
+                }
+              ]
+            }
+          },
+          {
+            "type": "select",
+            "label": "HDD/SSD",
+            "name": "rom",
+            "value": "",
+            "static_options": true,
+            "options_url": "/api/assets/rom",
+            "dependents": {
+              "dependency_fields": [
+                {
+                  "name": "category",
+                  "values": ["Laptop", "Desktop", "Mobile"]
+                }
+              ]
+            }
+          },
+          {
+            "type": "button",
+            "as": "button",
+            "label": "Prev",
+            "hidden": true
+          },
+          {
+            "type": "button",
+            "as": "submit",
+            "label": "Next"
+          }
+        ],
+        "general": [
+          {
+            "type": "text",
+            "label": "Service Tag",
+            "name": "service_tag",
+            "placeholder": "Enter Service Tag",
+            "value": ""
+          },
+          {
+            "type": "select",
+            "label": "Asset Condition",
+            "name": "asset_condition",
+            "value": "",
+            "options": [
+              {
+                "label": "Working",
+                "value": "Working"
+              },
+              {
+                "label": "Not Working",
+                "value": "Not Working"
+              }
+            ],
+            "validations": [{ "type": "required", "message": "required" }]
+          },
+          {
+            "type": "select",
+            "label": "Owner",
+            "name": "sna_lead",
+            "value": "",
+            "static_options": true,
+            "options_url": "/api/assets/sna-leads",
+            "validations": [{ "type": "required", "message": "required" }]
+          },
+          {
+            "type": "select",
+            "label": "Unit",
+            "name": "unit",
+            "value": "",
+            "options": [
+              {
+                "label": "U1",
+                "value": "U1"
+              }
+            ],
+            "validations": [{ "type": "required", "message": "required" }]
+          },
+          {
+            "type": "button",
+            "as": "button",
+            "label": "Prev"
+          },
+          {
+            "type": "button",
+            "as": "submit",
+            "label": "Next"
+          }
+        ],
+        "invoice-warranty": [
+          {
+            "type": "text",
+            "label": "Invoice Number",
+            "name": "invoice_number",
+            "placeholder": "Enter Invoice Number",
+            "value": "",
+            "validations": []
+          },
+          {
+            "type": "date",
+            "label": "Invoice Date",
+            "name": "invoice_date",
+            "validations": []
+          },
+          {
+            "type": "date",
+            "label": "Warranty Start Date",
+            "name": "warranty_start_date",
+            "validations": []
+          },
+          {
+            "type": "date",
+            "label": "Warranty End Date",
+            "name": "warranty_end_date",
+            "validations": []
+          },
+
+          {
+            "type": "button",
+            "as": "button",
+            "label": "Prev"
+          },
+          {
+            "type": "button",
+            "as": "submit",
+            "label": "Next"
+          }
+        ],
+        "allocation": [
+          {
+            "type": "select",
+            "label": "Issued By",
+            "name": "issued_by",
+            "value": "",
+            "static_options": true,
+            "options_url": "/api/assets/issued-by",
+            "validations": []
+          },
+          {
+            "type": "select",
+            "label": "Issued To",
+            "name": "issued_to",
+            "value": "",
+            "static_options": true,
+            "options_url": "/api/assets/issued-to",
+            "validations": []
+          },
+          {
+            "type": "date",
+            "label": "Allocated Date",
+            "name": "issued_on",
+            "validations": []
+          },
+          {
+            "type": "select",
+            "label": "Location",
+            "name": "location",
+            "value": "",
+            "static_options": true,
+            "options_url": "/api/assets/location",
+            "validations": []
+          },
+          {
+            "type": "textArea",
+            "label": "Notes",
+            "name": "allocation_notes",
+            "placeholder": "Noted about Asset",
+            "value": ""
+          },
+          {
+            "type": "button",
+            "as": "button",
+            "label": "Prev"
+          },
+          {
+            "type": "button",
+            "as": "submit",
+            "label": "Next"
+          }
+        ],
+        "other": [
+          {
+            "type": "text",
+            "label": "Purpose of Asset",
+            "name": "purpose_of_asset",
+            "placeholder": "Enter asset purpose",
+            "value": "",
+            "validations": []
+          },
+          {
+            "type": "select",
+            "label": "Vendor",
+            "name": "vendor",
+            "value": "",
+            "static_options": true,
+            "options_url": "/api/assets/vendor",
+            "validations": []
+          },
+          {
+            "type": "text",
+            "label": "MAC Address",
+            "name": "mac_address",
+            "placeholder": "Enter if applicable",
+            "value": "",
+            "validations": []
+          },
+          {
+            "type": "text",
+            "label": "Major Softwares on Asset",
+            "name": "major_softwares_on_asset",
+            "placeholder": "Enter Major Softwares on Asset",
+            "value": "",
+            "validations": []
+          },
+          {
+            "type": "textArea",
+            "label": "Notes",
+            "name": "other_notes",
+            "placeholder": "Noted about Asset",
+            "rows": 2,
+            "cols": 20,
+            "value": ""
+          },
+          {
+            "type": "textArea",
+            "label": "Comments",
+            "name": "comments",
+            "placeholder": "Comments if any",
+            "rows": 2,
+            "cols": 20,
+            "value": ""
+          },
+          {
+            "type": "button",
+            "as": "button",
+            "label": "Prev"
+          },
+          {
+            "type": "button",
+            "as": "submit",
+            "label": "Save"
+          }
+        ]
+      },
+      "isMultistep": true,
+      "onSubmit_URL": "/api/assets/create-asset",
+      "onUpdate_URL": "/api/assets/edit-asset"
+    },
+
+    "asset-allocation": {
+      "form": [
+        {
+          "type": "text",
+          "label": "",
+          "name": "category",
+          "placeholder": "",
+          "value": "",
+          "hidden": true,
+          "disable": true,
+          "validations": []
+        },
+        {
+          "type": "text",
+          "label": "Asset No",
+          "name": "asset id",
+          "placeholder": "Enter Asset No",
+          "value": "",
+          "disable": true,
+          "validations": []
+        },
+        {
+          "type": "select",
+          "label": "Issued By",
+          "name": "issued_by",
+          "value": "",
+          "static_options": true,
+          "options_url": "/api/assets/issued-by",
+          "validations": [{ "type": "required", "message": "required" }]
+        },
+        {
+          "type": "select",
+          "label": "Issued To",
+          "name": "issued_to",
+          "value": "",
+          "static_options": true,
+          "options_url": "/api/assets/issued-to",
+          "validations": [{ "type": "required", "message": "required" }]
+        },
+        {
+          "type": "date",
+          "label": "Allocated Date",
+          "name": "issued_on",
+          "validations": [{ "type": "required", "message": "required" }]
+        },
+        {
+          "type": "select",
+          "label": "Location",
+          "name": "location",
+          "value": "",
+          "static_options": true,
+          "options_url": "/api/assets/location",
+          "validations": [{ "type": "required", "message": "required" }]
+        },
+        {
+          "type": "text",
+          "label": "Model",
+          "name": "model",
+          "value": "",
+          "disable": true
+        },
+        {
+          "type": "text",
+          "label": "Processor",
+          "name": "processor",
+          "value": "",
+          "disable": true
+        },
+        {
+          "type": "select",
+          "label": "Operating System",
+          "name": "os",
+          "value": "",
+          "isEditable": true,
+          "static_options": true,
+          "options_url": "/api/assets/os",
+          "dependents": {
+            "dependency_fields": [
+              {
+                "name": "category",
+                "values": ["Laptop", "Desktop", "Mobile"]
+              }
+            ]
+          }
+        },
+        {
+          "type": "select",
+          "label": "RAM",
+          "name": "ram",
+          "value": "",
+          "isEditable": true,
+          "static_options": true,
+          "options_url": "/api/assets/ram",
+          "dependents": {
+            "dependency_fields": [
+              {
+                "name": "category",
+                "values": ["Laptop", "Desktop", "Mobile"]
+              }
+            ]
+          }
+        },
+        {
+          "type": "select",
+          "label": "HDD/SSD",
+          "name": "rom",
+          "value": "",
+          "isEditable": true,
+          "static_options": true,
+          "options_url": "/api/assets/rom",
+          "dependents": {
+            "dependency_fields": [
+              {
+                "name": "category",
+                "values": ["Laptop", "Desktop", "Mobile"]
+              }
+            ]
+          }
+        },
+        {
+          "type": "textArea",
+          "label": "Notes",
+          "name": "allocation_notes",
+          "placeholder": "Noted about Asset",
+          "value": ""
+        },
+        {
+          "type": "textArea",
+          "label": "Comments",
+          "name": "allocation_comments",
+          "placeholder": "Comments if any",
+          "rows": 2,
+          "cols": 20,
+          "value": ""
+        },
+        {
+          "type": "button",
+          "as": "submit",
+          "label": "Save"
+        },
+        {
+          "type": "button",
+          "as": "cancel",
+          "label": "Cancel"
+        }
+      ],
+      "isMultistep": false,
+      "onSubmit_URL": "/api/assets/allocate-asset"
+    },
+    "new-service-request": {
+      "form": [
+        {
+          "type": "text",
+          "label": "Host Name",
+          "name": "host_name",
+          "placeholder": "",
+          "value": "",
+          "disable": true
+        },
+        {
+          "type": "text",
+          "label": "Employee Name",
+          "name": "employee_name",
+          "placeholder": "",
+          "value": "",
+          "disable": true
+        },
+        {
+          "type": "text",
+          "label": "Service Tag",
+          "name": "service_tag",
+          "placeholder": "",
+          "value": "",
+          "disable": true
+        },
+        {
+          "type": "text",
+          "label": "Warranty Status",
+          "name": "warranty_status",
+          "value": "",
+          "disable": true,
+          "validations": []
+        },
+        {
+          "type": "textArea",
+          "label": "Description",
+          "name": "description",
+          "placeholder": "Description about request",
+          "value": "",
+          "validations": [{ "type": "required", "message": "required" }]
+        },
+        {
+          "type": "date",
+          "label": "Created on",
+          "name": "created_on",
+          "defaultValue": true,
+          "validations": [{ "type": "required", "message": "required" }]
+        },
+        {
+          "type": "select",
+          "label": "Created By",
+          "name": "issued_by",
+          "value": "",
+          "static_options": true,
+          "options_url": "/api/assets/issued-by",
+          "validations": [{ "type": "required", "message": "required" }]
+        },
+        {
+          "type": "button",
+          "as": "submit",
+          "label": "Save"
+        },
+        {
+          "type": "button",
+          "as": "cancel",
+          "label": "Cancel"
+        }
+      ],
+      "isMultistep": false,
+      "onSubmit_URL": "/api/assets/create-service-request"
+    }
+  }
+}

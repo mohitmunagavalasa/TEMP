@@ -1,0 +1,90 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+$gradient-bg: linear-gradient(90deg, rgb(19 11 148) 30%, rgb(233, 64, 87) 50%, rgb(95 98 214) 100%);
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', 'Liberation Sans', sans-serif,
+    'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+}
+html {
+  font-size: 0.88rem;
+}
+.parentdiv {
+  background: $gradient-bg;
+}
+
+// @media (prefers-color-scheme: dark) {
+/* width */
+.custom-scroll::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+/* Track */
+.custom-scroll::-webkit-scrollbar-track {
+  background: #d9d9d9;
+  border-radius: 10px;
+}
+
+/* Handle */
+.custom-scroll::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 10px;
+}
+
+/* Handle on hover */
+.custom-scroll::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+// }
+
+// .grid tr:nth-child(even) {
+//   background-color: #888;
+// }
+
+// .grid:first-child:nth-child(3) button {
+//   background-color: aquamarine;
+//   border: 1px solid;
+// }
+
+@keyframes dash1 {
+  0%,
+  60% {
+    stroke-dashoffset: 100;
+  }
+  60%,
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes dash2 {
+  0%,
+  60% {
+    stroke-dashoffset: 100;
+  }
+  60%,
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.left {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  animation: dash1 2s linear forwards;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+.right {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  animation: dash2 2s linear forwards;
+  animation-delay: 1s;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}

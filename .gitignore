@@ -1,0 +1,17 @@
+.history
+# vscode
+.vscode
+# npm
+node_modules
+# next.js build files
+.next
+# environment variables
+.env
+.env.*
+!.env.example
+sw.js.map
+sw.js
+workbox-*
+workbox-*.js.map
+
+cypress/screenshots

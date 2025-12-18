@@ -1,0 +1,18 @@
+export const NOTIFICATION_ACTIONS = {
+  ticketCreated: 'TICKET_CREATED',
+  ticketApproved: 'TICKET_APPROVED',
+  ticketRejected: 'TICKET_REJECTED',
+  ticketAssigned: 'TICKET_ASSIGNED',
+  ticketCompleted: 'TICKET_COMPLETED',
+  ticketCancelled: 'TICKET_CANCELLED',
+  ticketInProgress: 'TICKET_IN_PROGRESS',
+  categoryCreated: 'CATEGORY_CREATED',
+  categoryApproved: 'CATEGORY_APPROVED',
+  categoryDeclined: 'CATEGORY_DECLINED',
+  assetCreated: 'ASSET_CREATED',
+  assetAllocated: 'ASSET_ALLOCATED',
+  assetDeallocated: 'ASSET_DEALLOCATED',
+  assetDeleted: 'ASSET_DELETED',
+  serviceRequestCreated: 'SERVICE_REQUEST_CREATED',
+  serviceRequestClosed: 'SERVICE_REQUEST_CLOSED',
+};
